@@ -17,6 +17,8 @@ export type WorkItem = {
   title: string;
   meta?: string;
   summary: string;
+  details?: string;
+  keywords?: string[];
   links?: ProfileLink[];
 };
 
@@ -82,7 +84,10 @@ export const profile = {
     {
       title: "Voice Intelligence Platform",
       summary:
-        "An end-to-end voice platform processing thousands of customer calls a day. Speech-to-text, text-to-speech, LLM orchestration, call analytics, AI evaluation, observability, and reliability monitoring sit in one system.",
+        "An end-to-end voice platform that analyses thousands of customer calls, with ElevenLabs for text-to-speech. A prompt library holds multiple templates, and each template is mapped to the LLM it routes to, so every model gets the prompt it handles best. Fallback models take over when a provider fails, and the model choice keeps updating on cost and latency. The backend is FastAPI, written entirely in Python, and it runs reliably in production.",
+      details:
+        "The STT and TTS pipelines tie speech models, LLMs, and real-time processing together to improve transcription accuracy, response quality, latency, and conversational reliability. Evals, tracing, and monitoring measure response quality, hallucination rates, latency, and failure patterns across every call. Automated dashboards report daily issue resolution, operational bottlenecks, AI accuracy trends, customer interaction summaries, and knowledge gaps for internal teams. Prompt optimization, context engineering, structured outputs, and response validation keep the answers consistent.",
+      keywords: ["STT pipelines", "LLM", "Prompting", "Server observability"],
     },
     {
       title: "Multilingual voice agents",

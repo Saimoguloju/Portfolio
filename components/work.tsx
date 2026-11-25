@@ -14,6 +14,18 @@ export function Work() {
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
                   {item.summary}
                 </p>
+                {item.details ? (
+                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">{item.details}</p>
+                ) : null}
+                {item.keywords ? (
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {item.keywords.map((word) => (
+                      <li key={word} className="rounded-full border border-line px-3 py-1 text-xs uppercase tracking-wide text-accent">
+                        {word}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {item.links ? (
                   <ul className="mt-5 flex gap-5 text-sm">
                     {item.links.map((link) => (
