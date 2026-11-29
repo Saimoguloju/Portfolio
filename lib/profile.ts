@@ -126,6 +126,27 @@ export const profile = {
       keywords: ["OpenClaw", "WhatsApp automation", "Pipedrive", "Vision LLM", "Support tickets", "RAG", "n8n"],
     },
     {
+      title: "AI lead generation",
+      art: "leadgen",
+      summary:
+        "Agents and skills that run lead generation for our products, built with Apollo, Apify, Grok bots, and Claude connectors. The work is automated end to end by AI: level 0 and level 1 of the funnel run without anyone touching them.",
+      highlights: [
+        {
+          label: "Find the right accounts",
+          text: "Agents collect company data for target companies across the globe, then find their points of contact on LinkedIn. They also read what those people post, so every prospect comes with their interests attached.",
+        },
+        {
+          label: "Reach out automatically",
+          text: "Using those interests, the agents send automated, personalised emails to each prospect, so the first message is about something the person already cares about.",
+        },
+        {
+          label: "Knowledge base and Grok bots",
+          text: "Everything collected goes into a knowledge base, and the Grok bots are connected to it. They send messages through LinkedIn Sales Navigator, and separate Grok bots run on the other social media platforms.",
+        },
+      ],
+      keywords: ["Apollo", "Apify", "Grok bots", "Claude connectors", "LinkedIn Sales Navigator", "Knowledge base", "Email automation"],
+    },
+    {
       title: "lc-shift",
       art: "router",
       meta: "Open source · Python package",

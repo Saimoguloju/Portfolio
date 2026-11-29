@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type WorkArtName = "voice" | "agents" | "workspaces" | "router" | "sre";
+export type WorkArtName = "voice" | "agents" | "workspaces" | "leadgen" | "router" | "sre";
 
 const W = 480;
 const H = 300;
@@ -194,6 +194,41 @@ function Workspaces() {
   );
 }
 
+function LeadGen() {
+  const sources: [string, string, number][] = [
+    ["Apollo", "companies · POCs", 30],
+    ["Apify", "scraping", 100],
+    ["LinkedIn", "posts · interests", 170],
+  ];
+  const outputs: [string, number][] = [
+    ["Email", 34],
+    ["LinkedIn", 100],
+    ["Social", 166],
+  ];
+  return (
+    <Frame label="Apollo, Apify and LinkedIn data flow into a knowledge base connected to Grok bots, which send email, LinkedIn Sales Navigator and social media messages">
+      {sources.map(([label, sub, y]) => (
+        <g key={label}>
+          <Box x={16} y={y} w={104} h={46} label={label} sub={sub} />
+          <Arrow x1={122} y1={y + 23} x2={142} y2={120} />
+        </g>
+      ))}
+      <Box x={144} y={64} w={114} h={112} label="Knowledge base" sub="companies · POCs" solid />
+      <Arrow x1={260} y1={120} x2={276} y2={120} />
+      <Box x={278} y={78} w={82} h={84} label="Grok bots" sub="per platform" />
+      {outputs.map(([label, y]) => (
+        <g key={label}>
+          <Arrow x1={362} y1={120} x2={386} y2={y + 21} />
+          <Box x={388} y={y} w={76} h={42} label={label} />
+        </g>
+      ))}
+      <line x1={16} y1={240} x2={464} y2={240} strokeWidth={1} className="stroke-line" />
+      <Caption x={16} y={262} anchor="start">Claude connectors · agents and skills</Caption>
+      <Caption x={16} y={282} anchor="start">Level 0 and 1 fully automated by AI</Caption>
+    </Frame>
+  );
+}
+
 function Router() {
   const tiers: [string, string, number][] = [
     ["Performance", "hard prompts", 36],
@@ -251,6 +286,7 @@ const ART: Record<WorkArtName, () => ReactNode> = {
   voice: Voice,
   agents: Agents,
   workspaces: Workspaces,
+  leadgen: LeadGen,
   router: Router,
   sre: Sre,
 };
