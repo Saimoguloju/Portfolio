@@ -1,3 +1,4 @@
+import { WorkArt } from "@/components/work-art";
 import { profile } from "@/lib/profile";
 
 export function Work() {
@@ -6,21 +7,28 @@ export function Work() {
       <div className="mx-auto max-w-6xl">
         <h2 className="font-display text-5xl uppercase leading-[0.95] md:text-7xl">Selected work</h2>
         <div className="mt-10">
-          {profile.work.map((item) => (
-            <article key={item.title} className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-10 md:py-14">
-              <p className="text-sm text-accent md:col-span-3">{item.meta ?? ""}</p>
-              <div className="md:col-span-9">
-                <h3 className="font-display text-4xl uppercase leading-[0.95] md:text-6xl">{item.title}</h3>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-                  {item.summary}
-                </p>
+          {profile.work.map((item, index) => (
+            <article
+              key={item.title}
+              className="grid items-start gap-8 border-t border-line py-10 md:grid-cols-12 md:gap-10 md:py-14"
+            >
+              <div className={`md:col-span-5 ${index % 2 === 1 ? "md:order-2" : ""}`}>
+                {item.art ? <WorkArt name={item.art} /> : null}
+              </div>
+              <div className="md:col-span-7">
+                {item.meta ? <p className="text-sm text-accent">{item.meta}</p> : null}
+                <h3 className="mt-1 font-display text-4xl uppercase leading-[0.95] md:text-5xl">{item.title}</h3>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed md:text-lg">{item.summary}</p>
                 {item.details ? (
                   <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">{item.details}</p>
                 ) : null}
                 {item.keywords ? (
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {item.keywords.map((word) => (
-                      <li key={word} className="rounded-full border border-line px-3 py-1 text-xs uppercase tracking-wide text-accent">
+                      <li
+                        key={word}
+                        className="rounded-full border border-line px-3 py-1 text-xs uppercase tracking-wide text-accent"
+                      >
                         {word}
                       </li>
                     ))}

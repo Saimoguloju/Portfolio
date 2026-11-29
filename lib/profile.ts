@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import type { WorkArtName } from "@/components/work-art";
 import expedifyLogo from "@/Images/Expedify.png";
 import githubIcon from "@/Images/GitHub.png";
 import heliosLogo from "@/Images/Helios Core AI.png";
@@ -16,6 +17,7 @@ export type ProfileLink = {
 export type WorkItem = {
   title: string;
   meta?: string;
+  art?: WorkArtName;
   summary: string;
   details?: string;
   keywords?: string[];
@@ -83,6 +85,7 @@ export const profile = {
   work: [
     {
       title: "Voice Intelligence Platform",
+      art: "voice",
       summary:
         "An end-to-end voice platform that analyses thousands of customer calls, with ElevenLabs for text-to-speech. A prompt library holds multiple templates, and each template is mapped to the LLM it routes to, so every model gets the prompt it handles best. Fallback models take over when a provider fails, and the model choice keeps updating on cost and latency. The backend is FastAPI, written entirely in Python, and it runs reliably in production.",
       details:
@@ -91,24 +94,40 @@ export const profile = {
     },
     {
       title: "Multilingual voice agents",
+      art: "agents",
       summary:
-        "Customer-support agents with accent handling, real-time conversation, RAG-based knowledge retrieval, hallucination detection, ticket automation, and intelligent call transfer, built with Vapi.",
+        "Customer-support voice agents built on Vapi that hold a real-time conversation, cope with different accents, and answer from a RAG knowledge base instead of guessing. When the agent can't or shouldn't answer, it opens a ticket or transfers the call to a person.",
+      details:
+        "Hallucination detection checks answers against retrieved knowledge before they reach the caller. Ticket automation turns a conversation into a tracked issue, and intelligent call-transfer workflows decide when a human should take over. The agents run on the same voice platform, so they share its evals, tracing, and monitoring.",
+      keywords: ["Vapi", "RAG", "Hallucination detection", "Ticket automation", "Call transfer"],
     },
     {
       title: "EngageIQ",
+      art: "engageiq",
       summary:
-        "A customer-interaction and voice-analytics platform on Supabase and Pinecone, with Whisper-based speech intelligence, retrieval-augmented generation, and production monitoring and tracing.",
+        "A customer-interaction and voice-analytics platform. Whisper turns call audio into text, Pinecone makes it searchable for retrieval-augmented generation, and Supabase holds the records behind it.",
+      details:
+        "It was built and deployed to production with monitoring and tracing on top, so retrieval quality and failures can be seen and fixed. The aim is to turn raw customer conversations into something a team can search, summarize, and act on.",
+      keywords: ["Supabase", "Pinecone", "Whisper", "RAG", "Tracing"],
     },
     {
       title: "OpenClaw AI workspaces",
+      art: "workspaces",
       summary:
-        "AI workspaces for lead generation, Pipedrive CRM integration, WhatsApp automation, customer support, email automation, and internal business workflows.",
+        "AI workspaces that run day-to-day business work: lead generation, Pipedrive CRM updates, WhatsApp conversations, customer support, email automation, and internal workflows, all driven by agents instead of manual follow-up.",
+      details:
+        "Alongside the workspaces, production n8n workflows connect AI agents, LLMs, APIs, CRM systems, and backend services. They automate repetitive processes and improve productivity across teams.",
+      keywords: ["OpenClaw", "n8n", "Pipedrive", "WhatsApp", "Email automation"],
     },
     {
       title: "lc-shift",
+      art: "router",
       meta: "Open source · Python package",
       summary:
-        "A multi-LLM routing framework that picks a model from prompt complexity, latency, and cost. Prompt classification and dynamic inference routing across OpenAI, Gemini, Claude, and Ollama, without baking one provider into the application.",
+        "A provider-agnostic LLM router that picks a model tier for every prompt, locally and in under a millisecond, with no external API call and no heavy ML framework. Hard prompts go to a strong model and simple ones to a cheap one, so quality holds while cost drops.",
+      details:
+        "Routing strategies include complexity scoring, semantic matching, a learned classifier, a kNN router that adapts online, and an ensemble vote. It also ships an OpenAI-compatible proxy, so existing code only changes its base URL, plus PII redaction before a prompt leaves your network, a native MCP server, cheap-first escalation for agent loops, fallback with health cooldowns, a CLI, and an evaluation harness for cost and quality.",
+      keywords: ["LLM routing", "OpenAI-compatible proxy", "PII guardrails", "MCP", "kNN"],
       links: [
         { label: "GitHub", href: "https://github.com/Saimoguloju/lc-shift" },
         { label: "PyPI", href: "https://pypi.org/project/lc-shift/" },
@@ -116,10 +135,19 @@ export const profile = {
     },
     {
       title: "OpenSRE",
+      art: "sre",
       meta: "Open source · DevOps agent",
       summary:
-        "An autonomous DevOps and SRE agent built with LangGraph. The loop is detect, analyze, decide, act: root-cause analysis, remediation suggestions, and real-time incident alerts to Slack, Telegram, and WhatsApp. Packaged for Docker.",
-      links: [{ label: "GitHub", href: "https://github.com/Saimoguloju" }],
+        "An autonomous site reliability engineer. It polls CPU, memory, databases, and Kubernetes, and runs each incident through a LangGraph pipeline: detect, analyze, decide, act. An LLM writes the root cause and a fix, and a person approves it before anything runs.",
+      details:
+        "A self-critique step scores the proposed fix and escalates to a human when confidence is low, and deterministic guardrails block destructive commands. Past incidents in SQLite give the model context. Alerts go to Slack, Telegram, WhatsApp, and Discord at once, with Prometheus metrics, a Grafana dashboard, and automatic blameless post-mortems. It switches between Claude, OpenAI, and Gemini, has a simulation mode that needs no cloud credentials, and starts with one docker-compose command.",
+      keywords: ["LangGraph", "Human-in-the-loop", "Guardrails", "Prometheus", "Grafana", "Docker"],
+      links: [
+        {
+          label: "GitHub",
+          href: "https://github.com/Saimoguloju/OpenSRE-Autonomous-DevOps-Agent",
+        },
+      ],
     },
   ] satisfies WorkItem[],
   systems: [
