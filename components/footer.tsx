@@ -9,6 +9,13 @@ export function Footer() {
         <h2 className="mt-4 max-w-3xl font-display text-5xl uppercase leading-[0.95] md:text-7xl">
           Building the next production system.
         </h2>
+        <a
+          href={`mailto:${profile.email}?subject=${encodeURIComponent("Let's connect")}`}
+          className="mt-8 inline-flex items-center gap-3 rounded-full bg-on-accent px-7 py-3.5 text-base font-semibold text-foreground transition-transform hover:translate-x-1"
+        >
+          Let&apos;s connect
+          <span aria-hidden="true">→</span>
+        </a>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <li>
             <a className="underline decoration-on-accent underline-offset-4" href={`mailto:${profile.email}`}>
