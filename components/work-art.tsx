@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type WorkArtName = "voice" | "agents" | "engageiq" | "workspaces" | "router" | "sre";
+export type WorkArtName = "voice" | "agents" | "workspaces" | "router" | "sre";
 
 const W = 480;
 const H = 300;
@@ -164,37 +164,6 @@ function Agents() {
   );
 }
 
-function EngageIQ() {
-  const dots: [number, number][] = [
-    [262, 70], [292, 92], [318, 62], [346, 98], [276, 124], [306, 140], [338, 126], [368, 150], [290, 172], [330, 178],
-  ];
-  return (
-    <Frame label="Call audio is transcribed by Whisper, embedded into a vector index, and surfaced in an analytics dashboard">
-      <Wave x={24} y={90} heights={[18, 34, 22, 44, 26, 38, 20]} />
-      <Caption x={24} y={132} anchor="start">Call audio</Caption>
-      <Arrow x1={92} y1={90} x2={116} y2={90} />
-      <Box x={118} y={62} w={96} h={56} label="Whisper" sub="speech to text" solid />
-      <Arrow x1={216} y1={90} x2={236} y2={90} />
-      <rect x={238} y={44} width={140} height={150} rx={10} strokeWidth={1.5} className="fill-background stroke-foreground" />
-      {dots.map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={i % 3 === 0 ? 6 : 4} className={i % 3 === 0 ? "fill-accent" : "fill-foreground/70"} />
-      ))}
-      <Caption x={308} y={212}>Pinecone · vector index</Caption>
-      <Box x={398} y={68} w={66} h={44} label="Supabase" sub="records" />
-      <Arrow x1={380} y1={90} x2={396} y2={90} />
-
-      <rect x={24} y={226} width={432} height={56} rx={10} strokeWidth={1.5} className="fill-background stroke-foreground" />
-      <Caption x={38} y={244} anchor="start">Monitoring · tracing</Caption>
-      <polyline
-        points="190,266 220,256 250,262 280,246 310,254 340,240 370,250 400,236 440,244"
-        fill="none"
-        strokeWidth={2}
-        className="stroke-accent"
-      />
-    </Frame>
-  );
-}
-
 function Workspaces() {
   const nodes: [string, number, number][] = [
     ["Lead gen", 96, 56],
@@ -281,7 +250,6 @@ function Sre() {
 const ART: Record<WorkArtName, () => ReactNode> = {
   voice: Voice,
   agents: Agents,
-  engageiq: EngageIQ,
   workspaces: Workspaces,
   router: Router,
   sre: Sre,

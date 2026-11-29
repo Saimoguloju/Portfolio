@@ -107,15 +107,6 @@ export const profile = {
       keywords: ["Vapi", "RAG", "LangChain retrievers", "OpenAI embeddings", "Pinecone", "Hallucination detection", "Call transfer"],
     },
     {
-      title: "EngageIQ",
-      art: "engageiq",
-      summary:
-        "A customer-interaction and voice-analytics platform. Whisper turns call audio into text, Pinecone makes it searchable for retrieval-augmented generation, and Supabase holds the records behind it.",
-      details:
-        "It was built and deployed to production with monitoring and tracing on top, so retrieval quality and failures can be seen and fixed. The aim is to turn raw customer conversations into something a team can search, summarize, and act on.",
-      keywords: ["Supabase", "Pinecone", "Whisper", "RAG", "Tracing"],
-    },
-    {
       title: "OpenClaw AI workspaces",
       art: "workspaces",
       summary:
