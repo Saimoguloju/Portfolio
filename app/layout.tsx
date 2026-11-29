@@ -20,10 +20,25 @@ const serif = Instrument_Serif({
   variable: "--font-instrument",
 });
 
+const description =
+  "Moguloju Sai, Forward Deployed and Full Stack AI Engineer. I deploy production AI agents, voice AI, RAG, and CRM and WhatsApp integrations into real customer operations.";
+
 export const metadata: Metadata = {
-  title: "Moguloju Sai - AI Engineer",
-  description:
-    "Portfolio of Moguloju Sai, a full stack AI engineer building production agents, voice systems, and retrieval pipelines.",
+  metadataBase: new URL("https://mogulojusai.vercel.app"),
+  title: "Moguloju Sai - Forward Deployed & Full Stack AI Engineer",
+  description,
+  openGraph: {
+    title: "Moguloju Sai - Forward Deployed & Full Stack AI Engineer",
+    description,
+    url: "https://mogulojusai.vercel.app",
+    siteName: "Moguloju Sai",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Moguloju Sai - Forward Deployed & Full Stack AI Engineer",
+    description,
+  },
 };
 
 export default function RootLayout({

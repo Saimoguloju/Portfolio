@@ -1,5 +1,6 @@
 import { About } from "@/components/about";
 import { Beyond } from "@/components/beyond";
+import { DeployProcess } from "@/components/deploy-process";
 import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
@@ -16,6 +17,7 @@ export default function Page() {
         <Hero />
         <SkillsMarquee />
         <About />
+        <DeployProcess />
         <Work />
         <Systems />
         <Principles />

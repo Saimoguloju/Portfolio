@@ -56,21 +56,24 @@ export type Role = {
 export const profile = {
   name: "Moguloju Sai",
   roles: [
-    "Full Stack AI Engineer",
     "Forward Deployed Engineer",
-    "Automation Specialist",
+    "Full Stack AI Engineer",
     "Integration Engineer",
+    "Automation Specialist",
   ],
   location: "India",
   email: "saimoguloju2@gmail.com",
   phone: "+91 9398053071",
   phoneHref: "tel:+919398053071",
   photo: profilePhoto,
-  headline: "Production AI, built for real operations.",
+  headline: "I deploy AI into real customer operations, and make it work.",
+  availability:
+    "Based in India. Open to relocating to the US, UK, or UAE, and to remote roles with US or UK time-zone overlap.",
+  resume: "/Moguloju-Sai-Resume.pdf",
   summary:
     "I build AI agents, SWE agents, RAG systems, multi-agent architectures, enterprise automation, and voice AI that run in live customer operations. About two years in, currently leading AI engineering at Elision Technologies.",
   aboutMore:
-    "I'm looking for challenging work: the kind of problem that follows you to bed and keeps you up at night, then makes you open the laptop at 2 a.m. because you finally see the fix. Hard systems, real users, and something that has to work when it goes live. That is where I do my best work.",
+    "I'm drawn to hard, messy problems: the ones that sit between a customer's real workflow and what a model can reliably do. I like working close to the people who use the system, finding where it breaks, and staying with it until it holds up in production.",
   links: [
     { label: "GitHub", href: "https://github.com/Saimoguloju", icon: githubIcon },
     {
@@ -129,7 +132,7 @@ export const profile = {
       title: "AI lead generation",
       art: "leadgen",
       summary:
-        "Agents and skills that run lead generation for our products, built with Apollo, Apify, Grok bots, and Claude connectors. The work is automated end to end by AI: level 0 and level 1 of the funnel run without anyone touching them.",
+        "Agents and skills that run lead generation for our products, built with Apollo, Apify, Grok-based agents, and Claude connectors. The first two stages of the funnel, finding the right prospects and making first contact, are fully automated by AI.",
       highlights: [
         {
           label: "Find the right accounts",
@@ -140,11 +143,11 @@ export const profile = {
           text: "Using those interests, the agents send automated, personalised emails to each prospect, so the first message is about something the person already cares about.",
         },
         {
-          label: "Knowledge base and Grok bots",
-          text: "Everything collected goes into a knowledge base, and the Grok bots are connected to it. They send messages through LinkedIn Sales Navigator, and separate Grok bots run on the other social media platforms.",
+          label: "Knowledge base and outreach agents",
+          text: "Everything collected goes into a knowledge base that the outreach agents draw from, so every message is grounded in real context about the prospect. Grok-based agents handle personalised outreach through LinkedIn Sales Navigator and the other social platforms, one agent per platform.",
         },
       ],
-      keywords: ["Apollo", "Apify", "Grok bots", "Claude connectors", "LinkedIn Sales Navigator", "Knowledge base", "Email automation"],
+      keywords: ["Apollo", "Apify", "Grok", "Claude connectors", "LinkedIn Sales Navigator", "Knowledge base", "Email automation"],
     },
     {
       title: "lc-shift",
@@ -193,7 +196,7 @@ export const profile = {
     {
       name: "Retrieval and evals",
       summary:
-        "RAG on Pinecone and Supabase for EngageIQ, then the part most teams skip: evals, tracing, and dashboards for retrieval accuracy, hallucination rate, latency, and failure patterns. Daily reports show issue resolution, knowledge gaps, and where the AI is getting worse before customers notice.",
+        "RAG on Pinecone and Supabase, then the part most teams skip: evals, tracing, and dashboards for retrieval accuracy, hallucination rate, latency, and failure patterns. Daily reports show issue resolution, knowledge gaps, and where the AI is getting worse before customers notice.",
       stack: ["Pinecone", "Supabase", "LangSmith", "Guardrails", "Evals", "Tracing"],
     },
     {
@@ -203,6 +206,28 @@ export const profile = {
       stack: ["OpenAI", "Claude", "Gemini", "Mistral", "FastAPI", "Docker", "Kubernetes"],
     },
   ] satisfies SystemItem[],
+  deploySteps: [
+    {
+      label: "Discover",
+      text: "Work with the ops, sales, or support team that will live with the system. Map the real workflow, where it breaks today, and what success looks like in their numbers, not mine.",
+    },
+    {
+      label: "Scope a pilot",
+      text: "Pick the smallest slice that touches real data and real users: one call flow, one WhatsApp intent, one lead source. Ship it fast and learn from it.",
+    },
+    {
+      label: "Integrate",
+      text: "Plug into the stack they already run: CRM, telephony, WhatsApp, email, internal APIs, and their documentation as a knowledge base. No parallel tool nobody opens.",
+    },
+    {
+      label: "Evaluate and go live",
+      text: "Evals, tracing, guardrails, and a human handoff go in before real customers do. Go live in stages, and watch the dashboards closely.",
+    },
+    {
+      label: "Iterate",
+      text: "Every production failure becomes a regression case. Daily reports show the team what the AI resolved, where it struggled, and what to fix next.",
+    },
+  ],
   principles: [
     {
       label: "Evaluation",
@@ -251,7 +276,7 @@ export const profile = {
         "Implemented evals, tracing, and observability pipelines and dashboards tracking response quality, retrieval accuracy, hallucination rates, latency, and failure patterns.",
         "Architected multi-LLM orchestration across OpenAI, Claude, Gemini, and Mistral with model routing, fallbacks, and cost-aware inference.",
         "Built OpenClaw AI workspaces and production n8n workflows for lead generation, Pipedrive CRM, WhatsApp, email, and support automation.",
-        "Built and deployed EngageIQ on Supabase, Pinecone, and Whisper, and shipped FastAPI microservices in Docker with centralized logging and fault-tolerant design.",
+        "Built and deployed a voice-analytics platform on Supabase, Pinecone, and Whisper, and shipped FastAPI microservices in Docker with centralized logging and fault-tolerant design.",
       ],
     },
     {
@@ -301,7 +326,7 @@ export const profile = {
       name: "AI and agents",
       items: ["AI Agents", "Multi-Agent Systems", "RAG", "MCP", "OpenClaw", "Fine-tuning", "LoRA", "QLoRA", "AI Guardrails", "AI Evals"],
     },
-    { name: "Frameworks", items: ["FastAPI", "React", "LangChain", "LangGraph", "LangSmith", "CrewAI", "n8n"] },
+    { name: "Frameworks", items: ["FastAPI", "React", "LangChain", "LangGraph", "LangSmith", "n8n"] },
     { name: "Voice", items: ["Vapi", "Pipecat", "LiveKit", "Deepgram", "Twilio", "ElevenLabs", "Whisper"] },
     { name: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "Supabase", "Pinecone", "Redis"] },
     { name: "DevOps and cloud", items: ["Docker", "Kubernetes", "CI/CD", "Git", "AWS", "GCP", "Azure"] },

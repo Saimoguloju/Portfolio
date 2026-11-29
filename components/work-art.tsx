@@ -206,7 +206,7 @@ function LeadGen() {
     ["Social", 166],
   ];
   return (
-    <Frame label="Apollo, Apify and LinkedIn data flow into a knowledge base connected to Grok bots, which send email, LinkedIn Sales Navigator and social media messages">
+    <Frame label="Apollo, Apify and LinkedIn data flow into a knowledge base connected to Grok-based outreach agents for email, LinkedIn Sales Navigator and social platforms">
       {sources.map(([label, sub, y]) => (
         <g key={label}>
           <Box x={16} y={y} w={104} h={46} label={label} sub={sub} />
@@ -215,7 +215,7 @@ function LeadGen() {
       ))}
       <Box x={144} y={64} w={114} h={112} label="Knowledge base" sub="companies · POCs" solid />
       <Arrow x1={260} y1={120} x2={276} y2={120} />
-      <Box x={278} y={78} w={82} h={84} label="Grok bots" sub="per platform" />
+      <Box x={278} y={78} w={82} h={84} label="Agents" sub="Grok · per platform" />
       {outputs.map(([label, y]) => (
         <g key={label}>
           <Arrow x1={362} y1={120} x2={386} y2={y + 21} />
@@ -224,7 +224,7 @@ function LeadGen() {
       ))}
       <line x1={16} y1={240} x2={464} y2={240} strokeWidth={1} className="stroke-line" />
       <Caption x={16} y={262} anchor="start">Claude connectors · agents and skills</Caption>
-      <Caption x={16} y={282} anchor="start">Level 0 and 1 fully automated by AI</Caption>
+      <Caption x={16} y={282} anchor="start">Prospecting and first contact automated by AI</Caption>
     </Frame>
   );
 }
