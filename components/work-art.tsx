@@ -150,7 +150,7 @@ function Agents() {
       <Caption x={24} y={196} anchor="start">Caller</Caption>
       <Arrow x1={92} y1={150} x2={120} y2={150} />
       <Box x={122} y={104} w={110} h={92} label="Voice agent" sub="Vapi · real time" solid />
-      <Box x={122} y={30} w={110} h={46} label="Knowledge base" sub="RAG retrieval" />
+      <Box x={122} y={30} w={110} h={46} label="Knowledge base" sub="Pinecone retrieval" />
       <Arrow x1={177} y1={78} x2={177} y2={102} />
       <Box x={262} y={118} w={92} h={64} label="Check" sub="hallucination" />
       <Arrow x1={234} y1={150} x2={260} y2={150} />

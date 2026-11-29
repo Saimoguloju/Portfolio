@@ -19,6 +19,16 @@ export function Work() {
                 {item.meta ? <p className="text-sm text-accent">{item.meta}</p> : null}
                 <h3 className="mt-1 font-display text-4xl uppercase leading-[0.95] md:text-5xl">{item.title}</h3>
                 <p className="mt-4 max-w-2xl text-base leading-relaxed md:text-lg">{item.summary}</p>
+                {item.highlights ? (
+                  <ul className="mt-5 max-w-2xl space-y-4">
+                    {item.highlights.map((point) => (
+                      <li key={point.label} className="border-l-2 border-accent pl-4">
+                        <p className="text-xs uppercase tracking-[0.18em] text-accent">{point.label}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted md:text-base">{point.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {item.details ? (
                   <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">{item.details}</p>
                 ) : null}

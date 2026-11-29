@@ -21,6 +21,7 @@ export type WorkItem = {
   meta?: string;
   art?: WorkArtName;
   summary: string;
+  highlights?: { label: string; text: string }[];
   details?: string;
   keywords?: string[];
   links?: ProfileLink[];
@@ -102,8 +103,8 @@ export const profile = {
       summary:
         "Customer-support voice agents built on Vapi that hold a real-time conversation, cope with different accents, and answer from a RAG knowledge base instead of guessing. When the agent can't or shouldn't answer, it opens a ticket or transfers the call to a person.",
       details:
-        "Hallucination detection checks answers against retrieved knowledge before they reach the caller. Ticket automation turns a conversation into a tracked issue, and intelligent call-transfer workflows decide when a human should take over. The agents run on the same voice platform, so they share its evals, tracing, and monitoring.",
-      keywords: ["Vapi", "RAG", "Hallucination detection", "Ticket automation", "Call transfer"],
+        "The knowledge base is documents embedded with OpenAI embeddings and stored in Pinecone. LangChain retrievers pull the passages that match what the caller asked, and the agent answers from those passages. Hallucination detection checks the answer against what was retrieved before it reaches the caller. Ticket automation turns a conversation into a tracked issue, and intelligent call-transfer workflows decide when a human should take over. The agents run on the same voice platform, so they share its evals, tracing, and monitoring.",
+      keywords: ["Vapi", "RAG", "LangChain retrievers", "OpenAI embeddings", "Pinecone", "Hallucination detection", "Call transfer"],
     },
     {
       title: "EngageIQ",
@@ -118,10 +119,20 @@ export const profile = {
       title: "OpenClaw AI workspaces",
       art: "workspaces",
       summary:
-        "AI workspaces that run day-to-day business work: lead generation, Pipedrive CRM updates, WhatsApp conversations, customer support, email automation, and internal workflows, all driven by agents instead of manual follow-up.",
+        "AI workspaces that run day-to-day business work over WhatsApp: lead generation, Pipedrive CRM updates, customer support, email automation, and internal workflows, all driven by agents instead of manual follow-up.",
+      highlights: [
+        {
+          label: "WhatsApp sales agent",
+          text: "Ask the bot to create a lead and send the details as text or as an image, such as a photo of a business card. The LLM reads the image, pulls out the contact details, and saves a new lead in Pipedrive. The lead is then assigned to the right person on the sales team, with no data entry.",
+        },
+        {
+          label: "WhatsApp support agent",
+          text: "Customers message the bot to raise a support ticket, or to look up the status and details of an existing one. The agent is connected to a knowledge base built from the product documentation, so it retrieves the answer from the docs and replies to the customer directly.",
+        },
+      ],
       details:
         "Alongside the workspaces, production n8n workflows connect AI agents, LLMs, APIs, CRM systems, and backend services. They automate repetitive processes and improve productivity across teams.",
-      keywords: ["OpenClaw", "n8n", "Pipedrive", "WhatsApp", "Email automation"],
+      keywords: ["OpenClaw", "WhatsApp automation", "Pipedrive", "Vision LLM", "Support tickets", "RAG", "n8n"],
     },
     {
       title: "lc-shift",
