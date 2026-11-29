@@ -10,7 +10,7 @@ export function Work() {
           {profile.work.map((item, index) => (
             <article
               key={item.title}
-              className="grid items-start gap-8 border-t border-line py-10 md:grid-cols-12 md:gap-10 md:py-14"
+              className="grid items-center gap-8 border-t border-line py-10 md:grid-cols-12 md:gap-10 md:py-14"
             >
               <div className={`md:col-span-5 ${index % 2 === 1 ? "md:order-2" : ""}`}>
                 {item.art ? <WorkArt name={item.art} /> : null}

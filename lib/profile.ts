@@ -6,6 +6,8 @@ import heliosLogo from "@/Images/Helios Core AI.png";
 import huggingfaceIcon from "@/Images/Hugging Face.png";
 import linkedinIcon from "@/Images/LinkedIn.png";
 import profilePhoto from "@/Images/profile_image.png";
+import instagramIcon from "@/Images/Instagram.jpeg";
+import mediumIcon from "@/Images/Medium.png";
 import twitterIcon from "@/Images/twitter.jpeg";
 
 export type ProfileLink = {
@@ -81,6 +83,8 @@ export const profile = {
       icon: huggingfaceIcon,
     },
     { label: "X (Twitter)", href: "https://x.com/MogulojuSai2", icon: twitterIcon },
+    { label: "Medium", href: "https://medium.com/@saimoguloju2", icon: mediumIcon },
+    { label: "Instagram", href: "https://www.instagram.com/mogulojusai2/", icon: instagramIcon },
   ] satisfies ProfileLink[],
   work: [
     {

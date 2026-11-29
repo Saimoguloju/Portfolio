@@ -115,7 +115,7 @@ function Voice() {
     <Frame label="Voice pipeline: speech in, speech-to-text, LLM routing, text-to-speech, speech out, with evals and dashboards beneath">
       <Wave x={20} y={110} heights={[16, 34, 22, 46, 28, 38, 18]} />
       <Arrow x1={82} y1={110} x2={100} y2={110} />
-      <Box x={102} y={82} w={70} h={56} label="STT" sub="speech to text" />
+      <Box x={102} y={82} w={70} h={56} label="STT" sub="transcribes" />
       <Arrow x1={174} y1={110} x2={192} y2={110} />
       <Box x={194} y={66} w={104} h={88} label="LLM router" sub="prompt library" solid />
       <circle cx={222} cy={142} r={4} className="fill-on-accent" />
